@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import './globals.css';
 import { Toaster } from "react-hot-toast";
 
 
@@ -16,17 +16,33 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body cz-shortcut-listen = "true">
-        <div className="relative h-screen w-full text-white ">
-          <div className="absolute h-full w-full inset-0 bg-black/60"></div>
-        <video autoPlay loop muted playsInline className="absolute object-cover h-full w-full inset-0 -z-10">
-          <source src="/background.mp4" type="video/mp4" />
-        </video>
-          <div className="absolute w-full top-0 ">            
-                {children}          
-          </div>  
-              <Toaster/>
+      <body cz-shortcut-listen="true" className="min-h-screen bg-[#080B12] text-white antialiased">
+        <div className="portfolio-background"
+          aria-hidden="true">
+          <div className="background-grid" />
+
+          <div className="ambient-glow glow-one" />
+          <div className="ambient-glow glow-two" />
+          <div className="ambient-glow glow-three" />
+
+          <div className="background-noise" />
         </div>
+
+        {/* Main Content */}
+        <main className="relative z-10 min-h-screen">
+          {children}
+        </main>
+        <Toaster
+          position="top-right"
+          toastOptions={{
+            duration: 3000,
+            style: {
+              background: "#111827",
+              color: "#ffffff",
+              border: "1px solid rgba(255,255,255,0.1)",
+            },
+          }}
+        />
       </body>
     </html>
   );

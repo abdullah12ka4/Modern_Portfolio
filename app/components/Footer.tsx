@@ -30,12 +30,12 @@ export default function Footer() {
             <Mail size={18} /> <a href="mailto:itsjackabdullah25@gmail.com" className="hover:text-indigo-400 transition">itsjackabdullah25@gmail.com</a>
           </p>
           <a 
-          href='tel:+923186825086'
+          href='tel:+923360011676'
           className="flex items-center gap-2 text-gray-400 mb-4">
-            <Phone size={18} /> +92 318 6825086
+            <Phone size={18} /> +92 3360011676
           </a>
           <div className="flex gap-4">
-            <a href="https://github.com/abdullah12ka4?tab=repositories" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition">
+            <a href="https://github.com/abdullah12ka4" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition">
               <Github size={20} />
             </a>
             <a href="https://www.linkedin.com/in/abdullah-malik-769770309/" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-400 transition">

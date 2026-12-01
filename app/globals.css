@@ -178,4 +178,118 @@
 }
 
 
+/* ===== Portfolio Background ===== */
+
+.portfolio-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at top,
+      #101827 0%,
+      #080b12 55%,
+      #06080d 100%
+    );
+}
+
+/* Subtle Grid */
+
+.background-grid {
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    linear-gradient(
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 50px 50px;
+
+  mask-image: linear-gradient(
+    to bottom,
+    black,
+    transparent 90%
+  );
+}
+
+/* Ambient Glows */
+
+.ambient-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.16;
+  will-change: transform;
+  animation: float-glow 18s ease-in-out infinite alternate;
+}
+
+.glow-one {
+  width: 450px;
+  height: 450px;
+  top: -150px;
+  left: -100px;
+  background: #0d5468;
+}
+
+.glow-two {
+  width: 400px;
+  height: 400px;
+  top: 20%;
+  right: -150px;
+  background: #2563eb;
+  animation-delay: -6s;
+}
+
+.glow-three {
+  width: 350px;
+  height: 350px;
+  bottom: -150px;
+  left: 35%;
+  background: #0891b2;
+  animation-delay: -12s;
+}
+
+/* Subtle Texture */
+
+.background-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.025;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+
+  pointer-events: none;
+}
+
+/* Glow Animation */
+
+@keyframes float-glow {
+  from {
+    transform: translate3d(-20px, -20px, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(30px, 40px, 0) scale(1.15);
+  }
+}
+
+/* Reduce Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-glow {
+    animation: none;
+  }
+}
+
+
+
 

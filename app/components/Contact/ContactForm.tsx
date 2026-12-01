@@ -51,16 +51,16 @@ const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
 
         {/* Phone */}
         <a
-          href="tel:+923186825086"
+          href="tel:+923360011676"
           className="flex items-center gap-3 hover:text-primary transition"
         >
           <Phone size={18} />
-          <span>+92 318 6825086</span>
+          <span>+92 336 0011676</span>
         </a>
 
         {/* WhatsApp */}
         <a
-          href="https://wa.me/923186825086"
+          href="https://wa.me/923360011676"
           target="_blank"
           className="flex items-center gap-3 hover:text-primary transition"
         >
