@@ -1,28 +1,30 @@
 import { NextResponse } from "next/server";
-import nodemailer from 'nodemailer'
+import nodemailer from "nodemailer";
 export const runtime = "nodejs";
 export async function POST(request: Request) {
-    try {
-        const { name, email, message } = await request.json();
-        if (!name || !email || !message) {
-            return NextResponse.json(
-                { error: "All fields are required" },
-                { status: 400 }
-            );
-        }
-    
-        const transporter = nodemailer.createTransport({
-            service: 'gmail',
-            auth:{
-                user:process.env.EMAIL_USER,
-                pass:process.env.EMAIL_PASS
-            }
-        })
-await transporter.sendMail({
-  from: `Contact Form <${process.env.EMAIL_USER}>`,
-  to: process.env.EMAIL_USER,
-  replyTo: email,
-  html: `
+  try {
+    const { name, email, message } = await request.json();
+    if (!name || !email || !message) {
+      return NextResponse.json(
+        { error: "All fields are required" },
+        { status: 400 },
+      );
+    }
+
+    const transporter = nodemailer.createTransport({
+      host: "smtp.gmail.com",
+      port: 587,
+      secure: false,
+      auth: {
+        user: process.env.EMAIL_USER,
+        pass: process.env.EMAIL_PASS,
+      },
+    });
+    await transporter.sendMail({
+      from: `Contact Form <${process.env.EMAIL_USER}>`,
+      to: process.env.EMAIL_USER,
+      replyTo: email,
+      html: `
   <!DOCTYPE html>
   <html lang="en">
   <head>
@@ -67,14 +69,17 @@ await transporter.sendMail({
     </table>
   </body>
   </html>
-  `
-})
+  `,
+    });
 
-        return NextResponse.json({success: true, message: 'Send Email successfully'})
-    } catch (error) {
-        console.error(error);
-        return NextResponse.json({error: 'Email Failed', success: false})
-    }
-
-
+    return NextResponse.json({
+      success: true,
+      message: "Send Email successfully",
+    });
+  } catch (error) {
+    return NextResponse.json({
+      success: false,
+      message: `Email Failed due to: ${error}`,
+    });
+  }
 }

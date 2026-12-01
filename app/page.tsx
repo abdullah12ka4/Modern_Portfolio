@@ -7,19 +7,23 @@ import Projects from "./components/Projects/Projects";
 import HeroSection from "./components/Home/HeroSection";
 import Contact from "./components/Contact/Contact";
 import Footer from "./components/Footer";
+import ServicesSection from "./components/Services/Services";
+import ExperienceSection from "./components/Experience/Experience";
 
 export default function Home() {
   return (
     <main className="max-h-screen overflow-auto">
-      <Header/>
-    <Component fluid className="content scroll-section">
-      <HeroSection/>
-      <About/>
-      <Skills/>
-      <Projects/>
-      <Contact/>
-    </Component>
-    <Footer/>
+      <Header />
+      <Component fluid className="content scroll-section">
+        <HeroSection />
+        <About />
+        <ExperienceSection />  
+        <Projects />
+        <Skills />
+        <ServicesSection />
+        <Contact />
+      </Component>
+      <Footer />
     </main>
   );
 }

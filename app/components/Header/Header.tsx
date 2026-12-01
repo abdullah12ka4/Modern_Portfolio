@@ -11,19 +11,12 @@ import {
   SheetDescription,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { navigation } from "@/Data/portfolioData";
 
 export default function Header() {
   const [active, setActive] = useState("#home");
   const [isMblView, setisMblView] = useState(false);
   const [isScrolling, setIsScrolling] = useState(false);
-
-  const navigation = [
-    { title: "Home", value: "#home" },
-    { title: "About", value: "#about" },
-    { title: "Skills", value: "#skills" },
-    { title: "Projects", value: "#projects" },
-    { title: "Contact", value: "#contact" },
-  ];
 
   // Smooth scroll to section and update URL
   const scrollToSection = (id: string) => {
@@ -56,7 +49,7 @@ export default function Header() {
       },
       {
         root: null,
-        rootMargin: "0px 0px -70% 0px", // trigger near top
+        rootMargin: "0px 0px -40% 0px", // trigger near top
         threshold: 0,
       }
     );

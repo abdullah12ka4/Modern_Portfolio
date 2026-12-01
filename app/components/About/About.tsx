@@ -1,17 +1,8 @@
 "use client";
+import { skills } from "@/Data/portfolioData";
 import { motion } from "motion/react";
 
 export default function About() {
-  const skills = [
-    "ReactJS",
-    "NextJS",
-    "TailwindCSS",
-    "Framer Motion",
-    "ShadCN",
-    "Responsive Design",
-    "UI/UX Design",
-  ];
-
   return (
     <section
       id="about"
@@ -36,10 +27,13 @@ export default function About() {
         viewport={{ once: false, amount: 0.3 }}
         transition={{ duration: 0.7, delay: 0.3 }}
       >
-        I’m Abdullah, a passionate FrontEnd Developer focused on building
-        beautiful, interactive, and responsive web experiences. With expertise
-        in ReactJS, NextJS, TailwindCSS, and modern UI frameworks, I create
-        intuitive designs that delight users and drive results.
+        I'm a Frontend Developer with 1+ year of experience working on
+        multi-portal web applications. I specialize in React.js, Next.js and
+        TypeScript, building responsive interfaces, reusable components and
+        API-integrated features. Working on real-world applications has helped
+        me improve my understanding of frontend architecture, state management,
+        UI development and debugging. I'm continuously expanding my skills to
+        build scalable, maintainable and user-focused web applications.
       </motion.p>
 
       {/* Skills / Highlights */}

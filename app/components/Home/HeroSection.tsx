@@ -4,35 +4,14 @@
 import { motion } from "motion/react";
 import Link from "next/link";
 import Typewriter from "typewriter-effect";
-import { Github, Linkedin, ArrowUpRight, Download, Code2 } from "lucide-react";
+import { Linkedin, ArrowUpRight, Download, Code2 } from "lucide-react";
+import { linkedin_link, skills, socials } from "@/Data/portfolioData";
 
 export default function HeroSection() {
-  const skills = [
-    "React.js",
-    "Next.js",
-    "TypeScript",
-    "Tailwind CSS",
-    "Redux Toolkit",
-    "API Integration",
-  ];
-
-  const socials = [
-    {
-      icon: Github,
-      href: "https://github.com/abdullah12ka4",
-      label: "GitHub",
-    },
-    {
-      icon: Linkedin,
-      href: "https://www.linkedin.com/in/abdullah-malik-769770309/",
-      label: "LinkedIn",
-    },
-  ];
-
   return (
     <section
       id="home"
-      className="relative overflow-hidden scroll-mt-20 px-6 py-20 md:px-12 lg:px-20"
+      className="border-b-4 border-gray-500 relative overflow-hidden scroll-mt-20 px-6 py-20 md:px-12 lg:px-20"
     >
       {/* Background Glow */}
       <div className="absolute -top-40 left-1/2 -z-10 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]" />
@@ -195,7 +174,7 @@ export default function HeroSection() {
                 </p>
               </div>
               <Link
-                href="https://www.linkedin.com/in/abdullah-malik-769770309/"
+                href={linkedin_link}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Visit LinkedIn profile"
