@@ -7,7 +7,7 @@ interface ComProps extends React.HTMLAttributes<HTMLDivElement>{
 }
 export default function Component({children, className="", fluid = false, as: Component = "div", ...props}: ComProps) {
   return (
-    <Component className={`px-4 mx-auto ${className} ${fluid ? "w-full": "max-w-4xl"}`} {...props}>
+    <Component className={`mx-auto ${className} ${fluid ? "w-full": "max-w-4xl"}`} {...props}>
         {children}
     </Component>
   )

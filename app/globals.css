@@ -177,10 +177,6 @@
   scrollbar-color: #000 #111;
 }
 
-.section{
-   border-bottom: 1px solid rgba(124, 125, 128, 0.4);
-}
-
 
 /* ===== Portfolio Background ===== */
 
@@ -297,3 +293,22 @@
 
 
 
+.section {
+  border-bottom: 1px solid rgba(124, 125, 128, 0.4);
+  position: relative;
+  scroll-margin-top: 5rem; /* scroll-mt-20 */
+  overflow: hidden;
+  padding: 6rem 2.5rem; /* py-24 px-6 */
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 1rem 1rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .section {
+    padding: 2rem 2rem;
+  }
+}

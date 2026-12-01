@@ -11,7 +11,7 @@ export default function About() {
   return (
     <section
       id="about"
-      className="section relative scroll-mt-20 overflow-hidden px-6 py-24 sm:px-10 lg:px-16"
+      className="section"
     >
       <div className="mx-auto flex max-w-6xl flex-col gap-14">
 

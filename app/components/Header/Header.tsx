@@ -8,7 +8,6 @@ import {
   SheetContent,
   SheetHeader,
   SheetTitle,
-  SheetDescription,
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { navigation } from "@/Data/portfolioData";
@@ -62,7 +61,7 @@ export default function Header() {
   return (
     <Component
       fluid
-      className="py-2 flex items-center justify-between sticky top-0 z-10 backdrop-blur-sm"
+      className="py-2 px-2 flex items-center justify-between sticky top-0 z-10 backdrop-blur-sm"
     >
       <h3 className="logo border-b px-2 border-b-secondary bg-linear-to-r from-primary to-white bg-clip-text text-transparent w-fit">
         Abdullah
@@ -91,14 +90,11 @@ export default function Header() {
           </Button>
         </SheetTrigger>
 
-        <SheetContent className="w-full bg-black text-white border-l-0">
+        <SheetContent  aria-describedby={undefined} className="w-full bg-black text-white border-l-0">
           <SheetHeader className="py-18">
             <SheetTitle className="logo text-center text-5xl border-b px-2 border-b-secondary bg-linear-to-r from-primary to-violet-700 bg-clip-text text-transparent">
               Abdullah
-            </SheetTitle>
-            <SheetDescription className="text-center py-4">
-              Navigate Section
-            </SheetDescription>
+            </SheetTitle>      
           </SheetHeader>
 
           <div className="grid justify-center flex-1 auto-rows-min gap-6 px-4">

@@ -10,7 +10,7 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="section relative overflow-hidden scroll-mt-20 px-6 py-20 md:px-12 lg:px-20"
+      className="section"
     >
       {/* Background Glow */}
       <div className="absolute -top-40 left-1/2 -z-10 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]" />
@@ -38,7 +38,7 @@ export default function HeroSection() {
           </h1>
 
           {/* Intro */}
-          <p className="max-w-xl text-md leading-6 text-muted-foreground">
+          <p className="max-w-xl text-[11px] sm:text-md lg:text-lg leading-6 text-muted-foreground">
             Frontend Developer specializing in React.js, Next.js and TypeScript.
             Experienced in developing multi-portal applications, reusable
             components, API integrations and responsive user interfaces.

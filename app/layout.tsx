@@ -16,7 +16,8 @@ export default function RootLayout({
 }>) {
   return (
   <html lang="en">
-      <body className="min-h-screen bg-[#080B12] text-white antialiased">
+      <body className="min-h-screen bg-[#080B12] text-white antialiased"
+      cz-shortcut-listen='true'>
 
         {/* Background */}
         <div className="portfolio-background" aria-hidden="true">

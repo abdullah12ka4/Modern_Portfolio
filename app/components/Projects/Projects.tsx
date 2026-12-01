@@ -8,7 +8,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="section scroll-mt-24 px-6 py-24 text-white"
+      className="section"
     >
       <div className="mx-auto max-w-7xl flex flex-col gap-12">
 

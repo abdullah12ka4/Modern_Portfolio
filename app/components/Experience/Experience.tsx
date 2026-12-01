@@ -15,9 +15,9 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="section relative scroll-mt-24 py-24"
+      className="section"
     >
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-6xl">
 
         {/* Section Heading */}
         <motion.div
