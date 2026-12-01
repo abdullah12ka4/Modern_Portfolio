@@ -62,7 +62,7 @@ export default function Header() {
   return (
     <Component
       fluid
-      className="py-2 flex items-center justify-between sticky top-0 z-10 bg-[#000000]"
+      className="py-2 flex items-center justify-between sticky top-0 z-10 backdrop-blur-sm"
     >
       <h3 className="logo border-b px-2 border-b-secondary bg-linear-to-r from-primary to-white bg-clip-text text-transparent w-fit">
         Abdullah

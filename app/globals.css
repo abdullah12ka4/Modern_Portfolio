@@ -177,6 +177,10 @@
   scrollbar-color: #000 #111;
 }
 
+.section{
+   border-bottom: 1px solid rgba(124, 125, 128, 0.4);
+}
+
 
 /* ===== Portfolio Background ===== */
 

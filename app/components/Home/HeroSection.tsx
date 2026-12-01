@@ -1,23 +1,21 @@
-
 "use client";
 
 import { motion } from "motion/react";
 import Link from "next/link";
 import Typewriter from "typewriter-effect";
 import { Linkedin, ArrowUpRight, Download, Code2 } from "lucide-react";
-import { linkedin_link, skills, socials } from "@/Data/portfolioData";
+import { linkedin_link, skills } from "@/Data/portfolioData";
 
 export default function HeroSection() {
   return (
     <section
       id="home"
-      className="border-b-4 border-gray-500 relative overflow-hidden scroll-mt-20 px-6 py-20 md:px-12 lg:px-20"
+      className="section relative overflow-hidden scroll-mt-20 px-6 py-20 md:px-12 lg:px-20"
     >
       {/* Background Glow */}
       <div className="absolute -top-40 left-1/2 -z-10 h-[500px] w-[500px] -translate-x-1/2 rounded-full bg-primary/10 blur-[120px]" />
 
       <div className="mx-auto grid max-w-7xl items-center gap-16 lg:grid-cols-2">
-
         {/* Left Content */}
         <motion.div
           initial={{ opacity: 0, x: -40 }}
@@ -28,24 +26,22 @@ export default function HeroSection() {
           {/* Available Badge */}
           <div className="flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-2 text-sm">
             <span className="h-2 w-2 animate-pulse rounded-full bg-green-500" />
-            <span className="text-muted-foreground">
-              Frontend Developer
-            </span>
+            <span className="text-muted-foreground">Frontend Developer</span>
           </div>
 
           {/* Heading */}
-          <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-            Building Modern
+          <h1 className="text-2xl font-bold leading-tight tracking-tight sm:text-3xl lg:text-4xl">
+            Building Scalable
             <span className="block text-primary">
-              Web Experiences
+              Web Interfaces & Multi-Portal Applications
             </span>
           </h1>
 
           {/* Intro */}
           <p className="max-w-xl text-md leading-6 text-muted-foreground">
-            Hi, I&apos;m Abdullah — a Frontend Developer specializing
-            in React.js, Next.js and TypeScript. I build responsive,
-            user-friendly web interfaces and multi-portal applications.
+            Frontend Developer specializing in React.js, Next.js and TypeScript.
+            Experienced in developing multi-portal applications, reusable
+            components, API integrations and responsive user interfaces.
           </p>
 
           {/* Dynamic Skills */}
@@ -67,13 +63,10 @@ export default function HeroSection() {
             </span>
           </div>
 
-
           {/* Professional CTA Section */}
           <div className="mt-8 flex flex-col gap-6">
-
             {/* CTA Buttons */}
             <div className="flex flex-wrap items-center gap-3">
-
               {/* Primary CTA */}
               <Link
                 href="#contact"
@@ -100,41 +93,9 @@ export default function HeroSection() {
                 />
                 <span>View Resume</span>
               </Link>
-            </div>
-
-            {/* Social Connections */}
-            <div className="flex flex-wrap items-center gap-4">
-
-              <span className="text-sm text-muted-foreground">
-                Find me on
-              </span>
-
-              <div className="flex items-center gap-2.5">
-                {socials.map((social) => {
-                  const Icon = social.icon;
-
-                  return (
-                    <Link
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={social.label}
-                      className="group flex h-10 w-10 items-center justify-center rounded-xl border border-border/70 bg-background/50 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
-                    >
-                      <Icon
-                        size={18}
-                        className="transition-transform duration-300 group-hover:scale-110"
-                      />
-                    </Link>
-                  );
-                })}
-              </div>
-            </div>
-
+            </div>          
           </div>
         </motion.div>
-
 
         {/* Right Visual */}
         <motion.div
@@ -145,7 +106,6 @@ export default function HeroSection() {
         >
           {/* Profile Container */}
           <div className="relative overflow-hidden rounded-3xl border bg-card p-4 shadow-2xl shadow-primary/10">
-
             {/* Card Header */}
             <div className="mb-4 flex items-center justify-between">
               <div className="flex gap-2">
@@ -191,9 +151,7 @@ export default function HeroSection() {
             <div className="mt-4 rounded-2xl border bg-background p-4">
               <div className="mb-3 flex items-center gap-2 text-primary">
                 <Code2 size={18} />
-                <span className="text-sm font-medium">
-                  Tech Stack
-                </span>
+                <span className="text-sm font-medium">Tech Stack</span>
               </div>
 
               <div className="flex flex-wrap gap-2">
@@ -221,7 +179,6 @@ export default function HeroSection() {
           >
             <Code2 className="text-primary" size={28} />
           </motion.div>
-
         </motion.div>
       </div>
     </section>

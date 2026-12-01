@@ -15,10 +15,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body cz-shortcut-listen="true" className="min-h-screen bg-[#080B12] text-white antialiased">
-        <div className="portfolio-background"
-          aria-hidden="true">
+  <html lang="en">
+      <body className="min-h-screen bg-[#080B12] text-white antialiased">
+
+        {/* Background */}
+        <div className="portfolio-background" aria-hidden="true">
           <div className="background-grid" />
 
           <div className="ambient-glow glow-one" />
@@ -28,10 +29,10 @@ export default function RootLayout({
           <div className="background-noise" />
         </div>
 
-        {/* Main Content */}
-        <main className="relative z-10 min-h-screen">
-          {children}
-        </main>
+        {/* Page Content */}
+        {children}
+
+        {/* Toast Notifications */}
         <Toaster
           position="top-right"
           toastOptions={{
@@ -43,6 +44,7 @@ export default function RootLayout({
             },
           }}
         />
+
       </body>
     </html>
   );

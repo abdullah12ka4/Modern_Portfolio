@@ -1,82 +1,90 @@
+
 'use client'
 
-import {motion} from 'motion/react'
+import { motion } from 'motion/react'
+import {
+  CheckCircle2,
+} from 'lucide-react'
+import { servicesExpertise } from '@/Data/portfolioData'
+
 
 export default function SkillCards() {
-    const skills = [
-  {
-    name: "ReactJS",
-    text: "1+ year of hands-on experience building reusable components, managing state, and integrating APIs.",
-    level: 90,
-  },
-  {
-    name: "NextJS",
-    text: "Experienced in building SEO-friendly applications using App Router, Server Components, and API routes.",
-    level: 85,
-  },
-  {
-    name: "TailwindCSS",
-    text: "Expert in creating modern, scalable, and responsive UIs using utility-first Tailwind CSS.",
-    level: 95,
-  },
-  {
-    name: "Framer Motion",
-    text: "Skilled in adding smooth animations, transitions, and interactive motion effects to web interfaces.",
-    level: 80,
-  },
-  {
-    name: "ShadCN",
-    text: "Hands-on experience using shadcn/ui to build accessible and customizable UI components.",
-    level: 70,
-  },
-  {
-    name: "UI/UX Design",
-    text: "Strong understanding of UI/UX principles, focusing on clean layouts, usability, and user-centered design.",
-    level: 75,
-  },
-  {
-    name: "Responsive Design",
-    text: "Proficient in building fully responsive layouts that work seamlessly across all devices and screen sizes.",
-    level: 90,
-  },
-];
   return (
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {skills.map((skill) => (
-          <div key={skill.name} className="flex bg-primary/20 p-4 rounded-lg shadow-2xl flex-col gap-1">
-            {/* Skill Name */}
-            <motion.span
-              className="text-sm sm:text-base font-semibold text-center"
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: false, amount: 0.3 }}
-              transition={{ duration: 0.5 }}
-            >
-              {skill.name}
-            </motion.span>
-            <motion.span
-              className="text-xs sm:text-sm font-normal text-center"
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: false, amount: 0.3 }}
-              transition={{ duration: 0.5 }}
-            >
-              {skill.text}
-            </motion.span>
+    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
-            {/* Skill Bar Background */}
-            <div className="w-full h-4 my-4 bg-gray-700 rounded-full overflow-hidden">
-              {/* Skill Bar Fill */}
-              <motion.div
-                className="h-full bg-primary rounded-full"
-                initial={{ width: 0 }}
-                whileInView={{ width: `${skill.level}%` }}
-                viewport={{ once: false, amount: 0.3 }}
-                transition={{ duration: 1, ease: "easeOut" }}
-              />
+      {servicesExpertise.map((skill, index) => {
+        const Icon = skill.icon
+
+        return (
+          <motion.article
+            key={skill.name}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{
+              duration: 0.5,
+              delay: index * 0.08,
+            }}
+            whileHover={{ y: -6 }}
+            className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 shadow-lg transition-colors duration-300 hover:border-primary/60 hover:bg-primary/[0.06]"
+          >
+            {/* Icon */}
+            <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+              <Icon size={23} strokeWidth={1.8} />
             </div>
-          </div>
-        ))}
-      </div>
+
+            {/* Title */}
+            <h3 className="text-lg font-semibold leading-snug text-white">
+              {skill.name}
+            </h3>
+
+            {/* Description */}
+            <p className="mt-3 text-sm leading-7 text-gray-400">
+              {skill.description}
+            </p>
+
+            {/* Technologies */}
+            <div className="mt-5 flex flex-wrap gap-2">
+              {skill.technologies.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-gray-300"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+
+            {/* Divider */}
+            <div className="my-5 h-px w-full bg-white/10" />
+
+            {/* Deliverables */}
+            <h4 className="mb-4 text-sm font-semibold text-white">
+              What you'll get
+            </h4>
+
+            <ul className="flex flex-col gap-3">
+              {skill.deliverables.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-sm leading-5 text-gray-400"
+                >
+                  <CheckCircle2
+                    size={16}
+                    className="mt-0.5 shrink-0 text-primary"
+                  />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+
+            {/* Bottom Accent */}
+            <div className="absolute bottom-0 left-0 h-[2px] w-0 bg-primary transition-all duration-500 group-hover:w-full" />
+
+          </motion.article>
+        )
+      })}
+
+    </div>
   )
 }

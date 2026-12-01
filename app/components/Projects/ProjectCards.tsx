@@ -1,84 +1,84 @@
+
 'use client'
 
 import { motion } from 'motion/react'
-import { Github, ExternalLink } from 'lucide-react'
+import { Github, ExternalLink, ArrowUpRight } from 'lucide-react'
+import { projects } from '@/Data/portfolioData'
 
 export default function ProjectCards() {
-  const projects = [
-    {
-      title: "PassOP - Password Manager",
-      description:
-        "A secure password manager built with React and localStorage. Easily store, view, copy, edit and delete accounts info",
-      tech: ["ReactJS", "Local Storage","React Toaster"],
-      live: "https://pass-op-git-main-abdullah12ka4s-projects.vercel.app/",
-      github: "https://github.com/abdullah12ka4/PassOP",
-    },
-    {
-      title: "LinkSnap - Link Shorten",
-      description:
-        "Linksnap is a web application where your long and complicated url into small and smart url that access everywhere",
-      tech: ["NextJS", "Supabase","ShadCN", "TypeScript", "Nodemailer"],
-      live: "https://linksnap-1wpiiih5h-abdullah12ka4s-projects.vercel.app/",
-      github: "https://github.com/abdullah12ka4/linksnap",
-    },
-  ]
-
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       {projects.map((project, index) => (
-        <motion.div
-          key={index}
-          className="bg-primary/20 p-6 rounded-lg shadow-2xl flex flex-col gap-4"
-          initial={{ opacity: 0, y: 40 }}
+        <motion.article
+          key={project.title}
+          initial={{ opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: false, amount: 0.3 }}
-          transition={{ duration: 0.6, delay: index * 0.1 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.5, delay: index * 0.1 }}
+          whileHover={{ y: -6 }}
+          className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-colors duration-300 hover:border-primary/50 hover:bg-primary/[0.06]"
         >
-          {/* Project Title */}
-          <h3 className="text-lg font-semibold text-center">
-            {project.title}
-          </h3>
+          {/* Top Section */}
+          <div className="mb-6 flex items-center justify-between">
+            <span className="text-sm font-medium tracking-widest text-primary">
+              PROJECT {String(index + 1).padStart(2, '0')}
+            </span>
 
-          {/* Project Description */}
-          <p className="text-sm text-center text-gray-300">
-            {project.description}
-          </p>
-
-          {/* Tech Stack */}
-          <div className="flex flex-wrap justify-center gap-2 mt-2">
-            {project.tech.map((tech, i) => (
-              <span
-                key={i}
-                className="text-xs px-3 py-1 bg-primary/30 rounded-full"
-              >
-                {tech}
-              </span>
-            ))}
+            <ArrowUpRight
+              size={20}
+              className="text-gray-500 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-primary"
+            />
           </div>
 
-          {/* Action Buttons */}
-          <div className="flex justify-center gap-4 mt-4">
-            {/* Live Demo */}
+          {/* Project Details */}
+          <div className="flex flex-1 flex-col gap-4">
+            <h3 className="text-xl font-bold text-white transition-colors group-hover:text-primary">
+              {project.title}
+            </h3>
+
+            <p className="text-sm leading-7 text-gray-400">
+              {project.description}
+            </p>
+
+            {/* Technologies */}
+            <div className="mt-2 flex flex-wrap gap-2">
+              {project.tech.map((tech, i) => (
+                <span
+                  key={i}
+                  className="rounded-md border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-gray-300"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          {/* Divider */}
+          <div className="my-6 h-px w-full bg-white/10" />
+
+          {/* Project Links */}
+          <div className="flex items-center gap-3">
             <a
               href={project.live}
               target="_blank"
-              className="flex items-center gap-2 px-4 py-2 text-sm bg-primary text-black rounded-md hover:bg-primary/80 transition"
+              rel="noopener noreferrer"
+              className="flex flex-1 items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-black transition-all hover:bg-primary/80"
             >
               <ExternalLink size={16} />
-              Live
+              Live Preview
             </a>
 
-            {/* GitHub Code */}
             <a
               href={project.github}
               target="_blank"
-              className="flex items-center gap-2 px-4 py-2 text-sm border border-primary text-primary rounded-md hover:bg-primary hover:text-black transition"
+              rel="noopener noreferrer"
+              aria-label={`View ${project.title} source code on GitHub`}
+              className="flex items-center justify-center rounded-lg border border-white/15 p-2.5 text-gray-300 transition-all hover:border-primary hover:bg-primary/10 hover:text-primary"
             >
-              <Github size={16} />
-              Code
+              <Github size={19} />
             </a>
           </div>
-        </motion.div>
+        </motion.article>
       ))}
     </div>
   )

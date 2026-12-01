@@ -6,14 +6,19 @@ import {
   BriefcaseBusiness,
   CalendarDays,
   MapPin,
-  ArrowUpRight,
+  Layers3,
 } from "lucide-react";
-import { experiences, highlights } from "@/Data/portfolioData";
+import { experiences, responsibilityGroups} from "@/Data/portfolioData";
+
 
 export default function ExperienceSection() {
   return (
-    <section id="experience" className="border-b-4 border-gray-500 relative scroll-mt-24 py-24">
+    <section
+      id="experience"
+      className="section relative scroll-mt-24 py-24"
+    >
       <div className="mx-auto max-w-6xl px-6">
+
         {/* Section Heading */}
         <motion.div
           initial={{ opacity: 0, y: 25 }}
@@ -35,8 +40,9 @@ export default function ExperienceSection() {
           </h2>
 
           <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-gray-400 sm:text-base">
-            My professional journey, the projects I contribute to, and the
-            technologies I use to build modern web applications.
+            My professional experience contributing to real-world
+            applications, multi-portal systems, and modern frontend
+            development.
           </p>
         </motion.div>
 
@@ -54,6 +60,7 @@ export default function ExperienceSection() {
           <div className="relative">
             {experiences.map((experience, index) => (
               <div key={index}>
+
                 {/* Company Header */}
                 <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-start">
                   <div className="flex items-start gap-4">
@@ -68,6 +75,7 @@ export default function ExperienceSection() {
                       <h3 className="text-xl font-semibold text-white sm:text-2xl">
                         {experience.role}
                       </h3>
+
                       <p className="mt-1 text-lg font-medium text-cyan-300">
                         {experience.company}
                       </p>
@@ -77,6 +85,7 @@ export default function ExperienceSection() {
                           <CalendarDays size={15} />
                           {experience.period}
                         </span>
+
                         <span className="flex items-center gap-1.5">
                           <MapPin size={15} />
                           {experience.location}
@@ -90,31 +99,78 @@ export default function ExperienceSection() {
                   </span>
                 </div>
 
-                {/* Description */}
-                <p className="mt-8 max-w-3xl text-sm leading-7 text-gray-400 sm:text-base">
-                  {experience.description}
-                </p>
-
-                {/* Responsibilities */}
-                <div className="mt-8">
-                  <h4 className="mb-5 text-sm font-semibold uppercase tracking-wider text-gray-200">
-                    Key Responsibilities
-                  </h4>
-
-                  <div className="space-y-4">
-                    {experience.responsibilities.map((item, i) => (
-                      <div key={i} className="flex items-start gap-3">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
-                        <p className="text-sm leading-6 text-gray-400">
-                          {item}
-                        </p>
-                      </div>
-                    ))}
+                {/* Project Overview */}
+                <div className="mt-9 rounded-2xl border border-cyan-400/10 bg-cyan-400/[0.04] p-5 sm:p-6">
+                  <div className="mb-3 flex items-center gap-2">
+                    <Layers3 size={19} className="text-cyan-300" />
+                    <h4 className="font-semibold text-white">
+                      Project Overview
+                    </h4>
                   </div>
+
+                  <p className="text-sm leading-7 text-gray-400 sm:text-base">
+                    Contributing to a multi-portal web platform designed
+                    for different user roles and workflows, including
+                    Admin, Student, and RTO portals. Working on frontend
+                    features that support portal functionality, data
+                    management, and user interactions.
+                  </p>
                 </div>
 
+                {/* Experience Description */}
+                <div className="mt-8">
+                  <h4 className="mb-3 text-sm font-semibold uppercase tracking-wider text-gray-200">
+                    Role Overview
+                  </h4>
+
+                  <p className="max-w-3xl text-sm leading-7 text-gray-400 sm:text-base">
+                    {experience.description}
+                  </p>
+                </div>
+
+                {/* Technical Responsibilities */}
+                <div className="mt-10">
+                  <h4 className="mb-5 text-sm font-semibold uppercase tracking-wider text-gray-200">
+                    Technical Responsibilities
+                  </h4>
+
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {responsibilityGroups.map((item, i) => {
+                      const Icon = item.icon;
+
+                      return (
+                        <motion.div
+                          key={item.title}
+                          initial={{ opacity: 0, y: 15 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true }}
+                          transition={{
+                            duration: 0.4,
+                            delay: i * 0.06,
+                          }}
+                          className="rounded-xl border border-white/10 bg-white/[0.02] p-4 transition-all duration-300 hover:border-cyan-400/30 hover:bg-white/[0.04]"
+                        >
+                          <div className="flex items-center gap-3">
+                            <Icon
+                              size={20}
+                              className="shrink-0 text-cyan-300"
+                            />
+                            <h5 className="text-sm font-semibold text-white">
+                              {item.title}
+                            </h5>
+                          </div>
+
+                          <p className="mt-3 text-sm leading-6 text-gray-400">
+                            {item.description}
+                          </p>
+                        </motion.div>
+                      );
+                    })}
+                  </div>
+                </div>
+            
                 {/* Technologies */}
-                <div className="mt-9">
+                <div className="mt-10">
                   <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider text-gray-200">
                     Technologies & Tools
                   </h4>
@@ -133,33 +189,7 @@ export default function ExperienceSection() {
               </div>
             ))}
           </div>
-        </motion.div>
-
-        {/* Experience Highlights */}
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {highlights.map((item, index) => {
-            const Icon = item.icon;
-
-            return (
-              <motion.div
-                key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-400/30 hover:bg-white/[0.04]"
-              >
-                <Icon size={23} className="text-cyan-300" />
-                <h4 className="mt-4 font-semibold text-white">
-                  {item.title}
-                </h4>
-                <p className="mt-2 text-sm leading-6 text-gray-400">
-                  {item.description}
-                </p>
-              </motion.div>
-            );
-          })}
-        </div>
+        </motion.div>    
       </div>
     </section>
   );
