@@ -5,6 +5,7 @@ import Link from "next/link";
 import Typewriter from "typewriter-effect";
 import { Linkedin, ArrowUpRight, Download, Code2 } from "lucide-react";
 import { linkedin_link, skills } from "@/Data/portfolioData";
+import Image from "next/image";
 
 export default function HeroSection() {
   return (
@@ -82,7 +83,7 @@ export default function HeroSection() {
 
               {/* Resume CTA */}
               <Link
-                href="/myResume.pdf"
+                href="/Abdullah.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-center justify-center gap-2.5 rounded-xl border border-border/80 bg-background/60 px-7 py-3.5 text-sm font-semibold backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:bg-accent"
@@ -121,10 +122,12 @@ export default function HeroSection() {
 
             {/* Profile Image */}
             <div className="relative bg-transparent">
-              <img
+              <Image
                 src="/profile.png"
                 alt="Abdullah - Frontend Developer"
                 className="mx-auto h-[280px] w-full object-contain object-bottom"
+                width={280}
+                height={280}
               />
 
               <div className="absolute bottom-4 left-4 rounded-xl border bg-background/80 px-4 py-3 backdrop-blur-md">
