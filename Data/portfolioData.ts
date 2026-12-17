@@ -209,6 +209,14 @@ export const services = [
 
 export const projects = [
     {
+      title: "AI-Tech Smart Technology Solutions",
+      description:
+        "Security company supplying and installing CCTV systems for homes, offices, schools, shops, warehouses and factories.",
+      tech: ["NextJs", "Framer motion","ShadCn/Ui", "TypeScript", "Tailwind CSS","Lucide React", "Next Theme","Sooner", "Zod","React Hook Form"],
+      live: "https://smart-tech-solution.vercel.app/",
+      github: "https://github.com/abdullah12ka4/cctv_site",
+    },
+    {
       title: "PassOP - Password Manager",
       description:
         "A secure password manager built with React and localStorage. Easily store, view, copy, edit and delete accounts info",
